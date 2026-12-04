@@ -1,0 +1,432 @@
+{
+  "meta": {
+    "versi": "2.0",
+    "status_sumber_cf": "CONTOH AKADEMIK - ganti nilai cf_pakar dengan hasil wawancara teknisi servis iPhone / rujukan resmi, lalu isi bagian 'sumber' di bawah.",
+    "sumber": [
+      "ISI: nama teknisi, nama tempat servis, tanggal wawancara, ringkasan hasil",
+      "ISI: tautan Apple Support / jurnal sistem pakar yang dipakai"
+    ]
+  },
+  "cf_levels": {
+    "Tidak yakin": 0.2,
+    "Kurang yakin": 0.4,
+    "Cukup yakin": 0.6,
+    "Yakin": 0.8,
+    "Sangat yakin": 1.0
+  },
+  "interpretasi": [
+    {
+      "min": 0.8,
+      "label": "Sangat mungkin"
+    },
+    {
+      "min": 0.6,
+      "label": "Mungkin"
+    },
+    {
+      "min": 0.4,
+      "label": "Cukup mungkin"
+    },
+    {
+      "min": 0.0,
+      "label": "Kemungkinan kecil"
+    }
+  ],
+  "symptoms": {
+    "G01": {
+      "kategori": "Baterai",
+      "teks": "Baterai cepat habis"
+    },
+    "G02": {
+      "kategori": "Baterai",
+      "teks": "iPhone mati mendadak padahal persentase baterai masih tinggi"
+    },
+    "G03": {
+      "kategori": "Baterai",
+      "teks": "Kesehatan Baterai (Battery Health) di bawah 80%"
+    },
+    "G04": {
+      "kategori": "Baterai",
+      "teks": "iPhone terasa panas saat dipakai ringan"
+    },
+    "G05": {
+      "kategori": "Pengisian daya",
+      "teks": "iPhone tidak bisa mengisi daya"
+    },
+    "G06": {
+      "kategori": "Pengisian daya",
+      "teks": "Pengisian terputus-putus / kabel harus diposisikan tertentu"
+    },
+    "G07": {
+      "kategori": "Pengisian daya",
+      "teks": "Port charging kotor atau longgar"
+    },
+    "G08": {
+      "kategori": "Layar",
+      "teks": "Layar menyala tetapi sentuhan tidak berfungsi"
+    },
+    "G09": {
+      "kategori": "Layar",
+      "teks": "Layar berkedip atau muncul garis/bercak"
+    },
+    "G10": {
+      "kategori": "Layar",
+      "teks": "Layar retak"
+    },
+    "G11": {
+      "kategori": "Kamera",
+      "teks": "Aplikasi kamera tidak bisa dibuka / layar kamera hitam"
+    },
+    "G12": {
+      "kategori": "Kamera",
+      "teks": "Hasil foto buram meski lensa sudah dibersihkan"
+    },
+    "G13": {
+      "kategori": "Audio",
+      "teks": "Suara speaker kecil, pecah, atau tidak keluar"
+    },
+    "G14": {
+      "kategori": "Audio",
+      "teks": "Lawan bicara tidak mendengar suara saat telepon"
+    },
+    "G15": {
+      "kategori": "Sistem",
+      "teks": "iPhone sering restart sendiri"
+    },
+    "G16": {
+      "kategori": "Sistem",
+      "teks": "iPhone tidak menyala sama sekali"
+    },
+    "G17": {
+      "kategori": "Konektivitas",
+      "teks": "Wi-Fi tidak bisa diaktifkan atau sering terputus"
+    }
+  },
+  "conflicts": [
+    {
+      "pair": [
+        "G15",
+        "G16"
+      ],
+      "alasan": "iPhone yang tidak menyala sama sekali tidak mungkin sering restart sendiri."
+    },
+    {
+      "pair": [
+        "G11",
+        "G12"
+      ],
+      "alasan": "Kamera yang tidak bisa dibuka tidak menghasilkan foto buram."
+    }
+  ],
+  "facts": {
+    "F01": "Baterai terdegradasi",
+    "F02": "Konsumsi daya abnormal",
+    "F03": "Jalur pengisian fisik bermasalah",
+    "F04": "Digitizer (sentuhan) tidak merespons"
+  },
+  "diagnoses": {
+    "K01": {
+      "nama": "Kerusakan / degradasi baterai",
+      "saran": "Cek Pengaturan > Baterai > Kesehatan Baterai. Jika di bawah 80% atau iPhone mati mendadak, pertimbangkan penggantian baterai di service center resmi atau teknisi tepercaya.",
+      "penjelasan": "Baterai iPhone adalah baterai lithium-ion yang kapasitasnya turun seiring waktu dan jumlah siklus pengisian. Saat sudah menua, baterai menyimpan lebih sedikit daya dan sulit menyuplai arus saat beban tinggi, sehingga persentase bisa turun cepat atau iPhone mati dan restart sendiri meski indikator masih tinggi.",
+      "penyebab": [
+        "Usia pakai dan jumlah siklus pengisian yang sudah banyak",
+        "Sering dipakai atau diisi daya pada suhu panas",
+        "Kebiasaan sering menghabiskan baterai sampai nol",
+        "Baterai tidak lagi mampu menahan beban puncak sehingga tegangan turun mendadak"
+      ]
+    },
+    "K02": {
+      "nama": "Kerusakan port charging",
+      "saran": "Coba kabel dan adaptor lain yang kompatibel, lalu periksa apakah port kotor. Jangan memasukkan benda logam ke port. Jika masih bermasalah, port perlu diperiksa teknisi.",
+      "penjelasan": "Port charging adalah jalur fisik tempat daya masuk. Jika kontaknya tertutup kotoran atau konektornya longgar, aliran daya terputus-putus atau tidak masuk sama sekali, padahal baterai dan papan sirkuit masih normal.",
+      "penyebab": [
+        "Debu, serat kain, atau kotoran yang menumpuk di dalam port",
+        "Pin konektor aus atau longgar karena sering dicabut-pasang",
+        "Kabel atau adaptor rusak atau kurang cocok",
+        "Korosi akibat lembap atau percikan cairan"
+      ]
+    },
+    "K03": {
+      "nama": "Gangguan IC daya / motherboard",
+      "saran": "Gejala ini sulit ditangani sendiri. Cadangkan data bila masih bisa, lalu bawa ke teknisi untuk pemeriksaan papan sirkuit.",
+      "penjelasan": "IC daya mengatur masuknya listrik ke baterai dan komponen lain. Jika bagian ini terganggu, iPhone dapat gagal mengisi daya, menjadi panas, sering restart, atau tidak menyala sama sekali. Gangguan pada papan sirkuit sulit dipastikan tanpa pemeriksaan alat oleh teknisi.",
+      "penyebab": [
+        "Korsleting akibat cairan atau kelembapan",
+        "Benturan atau jatuh yang merusak solder atau jalur pada papan",
+        "Penggunaan charger yang tidak sesuai standar",
+        "Komponen daya yang rusak sehingga arus tidak teratur"
+      ]
+    },
+    "K04": {
+      "nama": "Kerusakan layar (LCD/OLED/digitizer)",
+      "saran": "Mulai ulang perangkat bila memungkinkan. Layar retak, bergaris, atau tidak merespons sentuhan biasanya perlu penggantian layar oleh teknisi.",
+      "penjelasan": "Layar terdiri dari panel tampilan dan digitizer (lapisan sentuh). Kerusakan pada salah satunya membuat tampilan bergaris, berkedip, atau sentuhan tidak merespons walaupun layar masih menyala.",
+      "penyebab": [
+        "Benturan atau jatuh yang meretakkan kaca atau merusak panel",
+        "Tekanan berlebih pada layar",
+        "Konektor atau kabel fleksibel layar yang longgar",
+        "Masuknya cairan ke area layar"
+      ]
+    },
+    "K05": {
+      "nama": "Kerusakan modul kamera",
+      "saran": "Tutup lalu buka ulang aplikasi kamera, restart iPhone, dan bersihkan lensa. Jika tetap bermasalah, modul kamera perlu diperiksa teknisi.",
+      "penjelasan": "Modul kamera berisi lensa, sensor, dan mekanisme fokus. Jika bagian ini rusak atau konektornya bermasalah, aplikasi kamera bisa gagal terbuka atau hasil foto menjadi buram meski lensa sudah dibersihkan.",
+      "penyebab": [
+        "Benturan atau getaran kuat yang menggeser lensa atau mekanisme fokus",
+        "Debu atau kotoran di dalam modul",
+        "Konektor modul kamera yang longgar",
+        "Kerusakan modul akibat panas atau cairan"
+      ]
+    },
+    "K06": {
+      "nama": "Kerusakan speaker / mikrofon",
+      "saran": "Bersihkan lubang speaker/mikrofon dengan sikat lembut, cek pengaturan suara, lalu restart. Jika tetap bermasalah, komponen audio perlu diperiksa teknisi.",
+      "penjelasan": "Speaker dan mikrofon memiliki lubang kecil yang mudah tertutup, dan komponennya sensitif terhadap cairan. Gangguan pada bagian ini membuat suara kecil, pecah, atau tidak terdengar oleh lawan bicara.",
+      "penyebab": [
+        "Debu atau kotoran yang menutup lubang speaker atau mikrofon",
+        "Lembap atau percikan cairan yang merusak komponen",
+        "Komponen yang aus karena pemakaian lama",
+        "Kabel atau konektor audio yang longgar"
+      ]
+    },
+    "K07": {
+      "nama": "Kerusakan modul Wi-Fi / antena",
+      "saran": "Reset Pengaturan Jaringan, perbarui iOS, dan uji di jaringan lain. Jika Wi-Fi tetap tidak bisa aktif, perlu pemeriksaan teknisi.",
+      "penjelasan": "Wi-Fi bekerja lewat modul dan antena pada papan sirkuit. Jika bagian ini terganggu, Wi-Fi bisa tidak dapat diaktifkan atau sering terputus, dan perangkat kadang ikut terasa panas.",
+      "penyebab": [
+        "Benturan atau jatuh yang mengganggu modul atau antena",
+        "Panas berlebih pada papan sirkuit",
+        "Masuknya cairan atau kelembapan",
+        "Gangguan pengaturan jaringan atau sistem yang perlu dicoba dipulihkan lebih dulu"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "R01",
+      "if": [
+        "G01",
+        "G03"
+      ],
+      "then": "F01",
+      "cf_pakar": 0.9,
+      "alasan": "Baterai boros disertai Battery Health rendah kuat menandakan degradasi."
+    },
+    {
+      "id": "R02",
+      "if": [
+        "G03"
+      ],
+      "then": "F01",
+      "cf_pakar": 0.7,
+      "alasan": "Battery Health di bawah 80% sendiri sudah indikasi degradasi."
+    },
+    {
+      "id": "R03",
+      "if": [
+        "G02",
+        "G01"
+      ],
+      "then": "F01",
+      "cf_pakar": 0.7,
+      "alasan": "Mati mendadak bersama baterai boros sering terkait baterai yang melemah."
+    },
+    {
+      "id": "R04",
+      "if": [
+        "G01",
+        "G04"
+      ],
+      "then": "F02",
+      "cf_pakar": 0.6,
+      "alasan": "Boros dan panas saat pemakaian ringan menandakan konsumsi daya tidak normal."
+    },
+    {
+      "id": "R05",
+      "if": [
+        "F01"
+      ],
+      "then": "K01",
+      "cf_pakar": 0.9,
+      "alasan": "Degradasi baterai menjadi dasar kesimpulan kerusakan baterai."
+    },
+    {
+      "id": "R06",
+      "if": [
+        "F02"
+      ],
+      "then": "K01",
+      "cf_pakar": 0.5,
+      "alasan": "Konsumsi daya abnormal dapat berasal dari baterai, tetapi penyebab lain mungkin."
+    },
+    {
+      "id": "R07",
+      "if": [
+        "F01",
+        "G15"
+      ],
+      "then": "K01",
+      "cf_pakar": 0.95,
+      "alasan": "Baterai terdegradasi disertai restart sendiri memperkuat dugaan baterai."
+    },
+    {
+      "id": "R08",
+      "if": [
+        "G05",
+        "G07"
+      ],
+      "then": "F03",
+      "cf_pakar": 0.85,
+      "alasan": "Tidak mengisi daya dan port kotor/longgar menunjuk ke jalur fisik pengisian."
+    },
+    {
+      "id": "R09",
+      "if": [
+        "G06"
+      ],
+      "then": "F03",
+      "cf_pakar": 0.7,
+      "alasan": "Pengisian terputus-putus lazim terkait kontak fisik port atau kabel."
+    },
+    {
+      "id": "R10",
+      "if": [
+        "F03"
+      ],
+      "then": "K02",
+      "cf_pakar": 0.9,
+      "alasan": "Masalah jalur fisik pengisian mengarah ke port charging."
+    },
+    {
+      "id": "R11",
+      "if": [
+        "G05",
+        "G04"
+      ],
+      "then": "K03",
+      "cf_pakar": 0.6,
+      "alasan": "Tidak mengisi disertai panas dapat mengindikasikan gangguan IC daya."
+    },
+    {
+      "id": "R12",
+      "if": [
+        "G16"
+      ],
+      "then": "K03",
+      "cf_pakar": 0.7,
+      "alasan": "Perangkat mati total perlu dicurigai gangguan daya/motherboard."
+    },
+    {
+      "id": "R13",
+      "if": [
+        "G15"
+      ],
+      "then": "K03",
+      "cf_pakar": 0.5,
+      "alasan": "Restart berulang dapat berasal dari gangguan daya pada papan sirkuit."
+    },
+    {
+      "id": "R14",
+      "if": [
+        "G08"
+      ],
+      "then": "F04",
+      "cf_pakar": 0.8,
+      "alasan": "Layar menyala tetapi sentuhan mati menunjuk ke digitizer."
+    },
+    {
+      "id": "R15",
+      "if": [
+        "G10",
+        "F04"
+      ],
+      "then": "K04",
+      "cf_pakar": 0.95,
+      "alasan": "Layar retak disertai sentuhan mati sangat kuat menandakan kerusakan layar."
+    },
+    {
+      "id": "R16",
+      "if": [
+        "F04"
+      ],
+      "then": "K04",
+      "cf_pakar": 0.7,
+      "alasan": "Digitizer tidak merespons termasuk kerusakan layar."
+    },
+    {
+      "id": "R17",
+      "if": [
+        "G09"
+      ],
+      "then": "K04",
+      "cf_pakar": 0.75,
+      "alasan": "Kedipan atau garis pada layar menandakan masalah panel/koneksi layar."
+    },
+    {
+      "id": "R18",
+      "if": [
+        "G10"
+      ],
+      "then": "K04",
+      "cf_pakar": 0.7,
+      "alasan": "Layar retak adalah kerusakan fisik layar."
+    },
+    {
+      "id": "R19",
+      "if": [
+        "G11"
+      ],
+      "then": "K05",
+      "cf_pakar": 0.75,
+      "alasan": "Kamera tidak bisa dibuka dapat terkait modul kamera."
+    },
+    {
+      "id": "R20",
+      "if": [
+        "G12"
+      ],
+      "then": "K05",
+      "cf_pakar": 0.7,
+      "alasan": "Foto buram meski lensa bersih dapat terkait fokus/modul kamera."
+    },
+    {
+      "id": "R21",
+      "if": [
+        "G13"
+      ],
+      "then": "K06",
+      "cf_pakar": 0.7,
+      "alasan": "Suara speaker bermasalah dapat terkait komponen speaker."
+    },
+    {
+      "id": "R22",
+      "if": [
+        "G14"
+      ],
+      "then": "K06",
+      "cf_pakar": 0.8,
+      "alasan": "Lawan bicara tidak mendengar suara menandakan mikrofon bermasalah."
+    },
+    {
+      "id": "R23",
+      "if": [
+        "G17"
+      ],
+      "then": "K07",
+      "cf_pakar": 0.7,
+      "alasan": "Wi-Fi sering putus/tidak aktif dapat terkait modul Wi-Fi atau antena."
+    },
+    {
+      "id": "R24",
+      "if": [
+        "G17",
+        "G04"
+      ],
+      "then": "K07",
+      "cf_pakar": 0.8,
+      "alasan": "Wi-Fi bermasalah disertai panas memperkuat dugaan masalah modul Wi-Fi."
+    }
+  ]
+}

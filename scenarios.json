@@ -1,0 +1,72 @@
+[
+  {
+    "id": "S01",
+    "nama": "Baterai boros + Battery Health rendah",
+    "symptoms": {"G01": 0.8, "G03": 1.0},
+    "expected": {"top": "K01", "diagnoses": {"K01": 0.8244}},
+    "hitung": "R01: 0,8x0,9=0,72; R02: 1,0x0,7=0,70; F01=0,72+0,70x0,28=0,916; R05: 0,916x0,9=0,8244"
+  },
+  {
+    "id": "S02",
+    "nama": "Layar retak + sentuhan tidak berfungsi",
+    "symptoms": {"G10": 1.0, "G08": 1.0},
+    "expected": {"top": "K04", "diagnoses": {"K04": 0.96832}},
+    "hitung": "R14: F04=0,8; R15: 0,8x0,95=0,76; R16: 0,8x0,7=0,56; R18: 1,0x0,7=0,70; gabung=0,96832"
+  },
+  {
+    "id": "S03",
+    "nama": "Tidak mengisi daya + port kotor",
+    "symptoms": {"G05": 0.8, "G07": 0.8},
+    "expected": {"top": "K02", "diagnoses": {"K02": 0.612}},
+    "hitung": "R08: 0,8x0,85=0,68 (F03); R10: 0,68x0,9=0,612"
+  },
+  {
+    "id": "S04",
+    "nama": "Kamera buram saja, keyakinan sedang",
+    "symptoms": {"G12": 0.6},
+    "expected": {"top": "K05", "diagnoses": {"K05": 0.42}},
+    "hitung": "R20: 0,6x0,7=0,42"
+  },
+  {
+    "id": "S05",
+    "nama": "Kasus ambigu: tidak mengisi, panas, tidak menyala, baterai boros",
+    "symptoms": {"G01": 0.6, "G04": 0.6, "G05": 0.8, "G16": 0.6},
+    "expected": {"top": "K03", "diagnoses": {"K03": 0.6288, "K01": 0.18}},
+    "hitung": "R11: 0,6x0,6=0,36; R12: 0,6x0,7=0,42; K03=0,36+0,42x0,64=0,6288. R04: F02=0,36; R06: 0,36x0,5=0,18 (K01)"
+  },
+  {
+    "id": "S06",
+    "nama": "Tanpa gejala dipilih",
+    "symptoms": {},
+    "expected": {"error": "minimal satu gejala"},
+    "hitung": "Validasi masukan menolak konsultasi kosong"
+  },
+  {
+    "id": "S07",
+    "nama": "Gejala bertentangan: sering restart dan tidak menyala",
+    "symptoms": {"G15": 0.8, "G16": 0.8},
+    "expected": {"error": "bertentangan"},
+    "hitung": "Validasi pasangan gejala yang saling meniadakan"
+  },
+  {
+    "id": "S08",
+    "nama": "Gejala tunggal tanpa aturan yang cocok (mati mendadak saja)",
+    "symptoms": {"G02": 0.8},
+    "expected": {"diagnoses": {}},
+    "hitung": "R03 butuh G02 dan G01; tidak ada aturan aktif, sistem menyatakan belum terdiagnosis"
+  },
+  {
+    "id": "S09",
+    "nama": "Battery Health rendah + sering restart (dua kesimpulan bersaing)",
+    "symptoms": {"G03": 1.0, "G15": 0.8},
+    "expected": {"top": "K01", "diagnoses": {"K01": 0.87605, "K03": 0.4}},
+    "hitung": "R02: F01=0,70; R05: 0,63; R07: min(0,7;0,8)x0,95=0,665; K01=0,63+0,665x0,37=0,87605. R13: 0,8x0,5=0,40 (K03)"
+  },
+  {
+    "id": "S10",
+    "nama": "Pengaruh keyakinan: kamera buram dengan keyakinan sangat yakin",
+    "symptoms": {"G12": 1.0},
+    "expected": {"top": "K05", "diagnoses": {"K05": 0.7}},
+    "hitung": "R20: 1,0x0,7=0,70 (bandingkan S04: 0,42 pada keyakinan 0,6)"
+  }
+]
